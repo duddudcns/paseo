@@ -17,6 +17,7 @@ import { standardSQL } from "@codemirror/legacy-modes/mode/sql";
 import { stex } from "@codemirror/legacy-modes/mode/stex";
 import { swift } from "@codemirror/legacy-modes/mode/swift";
 import { toml } from "@codemirror/legacy-modes/mode/toml";
+import { vb } from "@codemirror/legacy-modes/mode/vb";
 import { parser as jsParser } from "@lezer/javascript";
 import { parser as jsonParser } from "@lezer/json";
 import { parser as cssParser } from "@lezer/css";
@@ -109,6 +110,7 @@ const sqlLanguage = legacy(() => standardSQL);
 const luaLanguage = legacy(() => lua);
 const protobufLanguage = legacy(() => protobuf);
 const rLanguage = legacy(() => r);
+const vbLanguage = legacy(() => vb);
 
 const byExtension: Record<string, LazyLanguage> = {
   // JavaScript/TypeScript
@@ -217,6 +219,8 @@ const byExtension: Record<string, LazyLanguage> = {
   cls: stexLanguage,
   // C#
   cs: csharp,
+  // Visual Basic .NET
+  vb: vbLanguage,
   // Nix
   nix: nix,
   // Terraform / HCL

@@ -212,6 +212,17 @@ describe("highlightCode", () => {
     expect(result[2].find((t) => t.text.includes("hi"))?.style).toBe("string");
   });
 
+  it("highlights Visual Basic .NET code", () => {
+    const code =
+      '\' Append a row\nPublic Function Save(values As Single()) As Long\n    Return Run("INSERT")\nEnd Function';
+    const result = highlightCode(code, "Module1.vb");
+
+    expect(result[0][0]).toEqual({ text: "' Append a row", style: "comment" });
+    expect(result[1]).toContainEqual({ text: "Public", style: "keyword" });
+    expect(result[1]).toContainEqual({ text: "Function", style: "keyword" });
+    expect(result[2].find((t) => t.text.includes("INSERT"))?.style).toBe("string");
+  });
+
   it("highlights Protobuf definitions", () => {
     const code = 'syntax = "proto3";\nmessage User {\n  string id = 1;\n}';
     const result = highlightCode(code, "schema.proto");
@@ -317,6 +328,7 @@ describe("highlightCode", () => {
     "config.toml",
     "query.sql",
     "script.lua",
+    "Module1.vb",
     "schema.proto",
     "deploy.ps1",
     "build.gradle",

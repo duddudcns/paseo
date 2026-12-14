@@ -28,6 +28,7 @@ describe("isLanguageSupported", () => {
     expect(isLanguageSupported("test.kts")).toBe(true);
     expect(isLanguageSupported("test.toml")).toBe(true);
     expect(isLanguageSupported("test.cs")).toBe(true);
+    expect(isLanguageSupported("Module1.vb")).toBe(true);
     expect(isLanguageSupported("test.nix")).toBe(true);
     expect(isLanguageSupported("main.tf")).toBe(true);
     expect(isLanguageSupported("prod.tfvars")).toBe(true);
@@ -136,6 +137,7 @@ describe("getSupportedExtensions", () => {
     expect(extensions).toContain("ru");
     expect(extensions).toContain("sql");
     expect(extensions).toContain("lua");
+    expect(extensions).toContain("vb");
     expect(extensions).toContain("proto");
     expect(extensions).toContain("ps1");
     expect(extensions).toContain("psm1");
